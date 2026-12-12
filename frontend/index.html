@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact TravelEase</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="contact-card">
+    <header>
+      <p class="brand">TravelEase</p>
+      <h1>Your next adventure starts here.</h1>
+      <p>Tell us what you have in mind. Our team will help you plan.</p>
+    </header>
+
+    <form id="contact-form">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          minlength="2"
+          maxlength="100"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="message">How can we help?</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="6"
+          minlength="10"
+          maxlength="5000"
+          placeholder="Tell us about your destination, travel dates, or questions."
+          required
+        ></textarea>
+      </div>
+
+      <div class="honeypot" hidden aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        >
+      </div>
+
+      <p class="privacy-note">
+        Please do not include payment details, passport numbers,
+        or other sensitive information.
+      </p>
+
+      <button id="submit-button" type="submit">
+        Send inquiry
+      </button>
+
+      <p
+        id="form-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+    </form>
+
+    <noscript>
+      <p>Please enable JavaScript to submit this form.</p>
+    </noscript>
+  </main>
+</body>
+</html>
