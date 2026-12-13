@@ -1,7 +1,7 @@
-# travelease-contact
+# Travelease-Contact Project
 # TravelEase Serverless Contact Form
 
-A responsive contact form built with AWS and Terraform. It captures inquiries, stores them in DynamoDB, and sends customer confirmations and business notifications through Amazon SES.
+This is a responsive contact form built with AWS and Terraform. It captures inquiries, stores them in DynamoDB, and sends customer confirmations and business notifications through Amazon SES.
 
 ## Business Problem
 
@@ -125,7 +125,7 @@ Generated dependencies, deployment ZIPs, Terraform state, and local configuratio
 ## Prerequisites
 
 - AWS account with appropriate deployment permissions
-- AWS CLI with the `gloria` profile configured
+- Configured AWS CLI with my `gloria` profile 
 - Terraform compatible with the project's version constraints
 - Node.js and npm
 - SES sender and test-recipient identities verified in `us-east-1`
@@ -377,7 +377,7 @@ CloudFront can serve cached files. Allow the cache to expire or create an invali
 
 ## Costs
 
-Charges can include API requests, Lambda execution, DynamoDB usage and recovery, SES messages, S3 storage and requests, CloudFront delivery, CloudWatch logs and alarms, custom metrics, and SNS notifications.
+Charges include API requests, Lambda execution, DynamoDB usage and recovery, SES messages, S3 storage and requests, CloudFront delivery, CloudWatch logs and alarms, custom metrics, and SNS notifications.
 
 Usage-based services can incur charges while the project is deployed. This project does not include a billing budget or cost alert.
 
