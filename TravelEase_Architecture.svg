@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1160" viewBox="0 0 1440 1160" role="img" aria-labelledby="title desc"><title id="title">TravelEase serverless contact form architecture</title><desc id="desc">A customer loads a static contact form through CloudFront and private S3. Browser submissions go to API Gateway and Lambda. Lambda validates before saving to DynamoDB, then requests customer and business emails through SES. CloudWatch monitors operations.</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#42617c"/></marker><marker id="mail" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#218477"/></marker></defs><rect width="1440" height="1160" fill="#f4f7fb"/><style>text{font-family:Arial,sans-serif;fill:#18334b}.title{font-size:38px;font-weight:700}.sub{font-size:18px;fill:#51687d}.head{font-size:23px;font-weight:700}.body{font-size:17px}.label{font-size:16px;fill:#42617c}.small{font-size:16px;fill:#51687d}</style>
+<text x="56" y="67" class="title">TravelEase | Contact Form</text>
+<text x="56" y="101" class="sub">Serverless architecture • Secure inquiry capture • Customer and business email</text>
+<text x="56" y="151" class="small">01  LOAD THE CONTACT FORM</text>
+<rect x="56" y="175" width="320" height="152" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="56" y="193" width="5" height="116" rx="2" fill="#356fa3"/>
+<text x="80" y="213" class="head">Customer browser</text>
+<text x="80" y="247" class="body">HTML, CSS and JavaScript</text>
+<text x="80" y="273" class="body">Field checks + honeypot</text>
+<text x="80" y="299" class="body">Displays reference or error</text>
+<rect x="550" y="175" width="320" height="152" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="550" y="193" width="5" height="116" rx="2" fill="#356fa3"/>
+<text x="574" y="213" class="head">Amazon CloudFront</text>
+<text x="574" y="247" class="body">HTTPS website delivery</text>
+<text x="574" y="273" class="body">Caches static assets</text>
+<text x="574" y="299" class="body">Origin Access Control (OAC)</text>
+<rect x="1044" y="175" width="340" height="152" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="1044" y="193" width="5" height="116" rx="2" fill="#356fa3"/>
+<text x="1068" y="213" class="head">Private Amazon S3</text>
+<text x="1068" y="247" class="body">HTML, CSS, JavaScript assets</text>
+<text x="1068" y="273" class="body">Block Public Access enabled</text>
+<text x="1068" y="299" class="body">S3 REST origin; encrypted storage</text>
+<path d="M376 245 H550" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="390" y="230" class="label">HTTPS / form assets</text>
+<path d="M870 245 H1044" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="882" y="230" class="label">Signed origin request</text>
+<text x="56" y="395" class="small">02  SUBMIT, VALIDATE AND SAVE</text>
+<rect x="56" y="427" width="320" height="175" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="56" y="445" width="5" height="139" rx="2" fill="#356fa3"/>
+<text x="80" y="465" class="head">Amazon API Gateway</text>
+<text x="80" y="499" class="body">HTTPS POST /contact</text>
+<text x="80" y="525" class="body">Request schema validation*</text>
+<text x="80" y="551" class="body">Allowed website origin (CORS)</text>
+<text x="80" y="577" class="body">Throttling + access logs</text>
+<rect x="550" y="427" width="320" height="175" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="550" y="445" width="5" height="139" rx="2" fill="#356fa3"/>
+<text x="574" y="465" class="head">AWS Lambda</text>
+<text x="574" y="499" class="body">Validate + apply spam checks</text>
+<text x="574" y="525" class="body">Generate inquiry reference ID</text>
+<text x="574" y="551" class="body">Save valid inquiry first</text>
+<text x="574" y="577" class="body">Request both emails via SES</text>
+<rect x="1044" y="427" width="340" height="175" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="1044" y="445" width="5" height="139" rx="2" fill="#356fa3"/>
+<text x="1068" y="465" class="head">Amazon DynamoDB</text>
+<text x="1068" y="499" class="body">Key: inquiryId</text>
+<text x="1068" y="525" class="body">Name, email, message, timestamp</text>
+<text x="1068" y="551" class="body">Email processing status</text>
+<text x="1068" y="577" class="body">Encryption + enable PITR backup</text>
+<path d="M216 327 V427" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="230" y="381" class="label">HTTPS JSON</text>
+<path d="M376 508 H550" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="394" y="492" class="label">Validated request</text>
+<path d="M870 508 H1044" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="908" y="492" class="label">Save inquiry</text>
+<path d="M1044 562 H870" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="884" y="588" class="label">Write acknowledgement</text>
+<path d="M550 461 H458 V359 H286 V327" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="467" y="353" class="label">API response → browser</text>
+<text x="467" y="378" class="small">Reference after successful save; error on rejection</text>
+<text x="56" y="668" class="small">03  SEND EMAILS AND MONITOR</text>
+<rect x="550" y="700" width="320" height="165" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="550" y="718" width="5" height="129" rx="2" fill="#218477"/>
+<text x="574" y="738" class="head">Amazon SES</text>
+<text x="574" y="772" class="body">HTML + plain-text templates</text>
+<text x="574" y="798" class="body">Verified sender identity</text>
+<text x="574" y="824" class="body">Customer + business messages</text>
+<text x="574" y="850" class="body">Configure delivery event tracking</text>
+<rect x="1044" y="686" width="340" height="94" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="1044" y="704" width="5" height="58" rx="2" fill="#218477"/>
+<text x="1068" y="724" class="head">Customer inbox</text>
+<text x="1068" y="758" class="body">Confirmation + reference ID</text>
+<rect x="1044" y="814" width="340" height="94" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="1044" y="832" width="5" height="58" rx="2" fill="#218477"/>
+<text x="1068" y="852" class="head">TravelEase inbox</text>
+<text x="1068" y="886" class="body">Inquiry details + reference ID</text>
+<rect x="56" y="700" width="320" height="165" rx="16" fill="white" stroke="#d7e1ea" stroke-width="2"/><rect x="56" y="718" width="5" height="129" rx="2" fill="#356fa3"/>
+<text x="80" y="738" class="head">Amazon CloudWatch</text>
+<text x="80" y="772" class="body">API / Lambda logs and metrics</text>
+<text x="80" y="798" class="body">SES event metrics configured</text>
+<text x="80" y="824" class="body">Error and failure alarms</text>
+<text x="80" y="850" class="body">Avoid personal data in logs</text>
+<path d="M710 602 V700" fill="none" stroke="#218477" stroke-width="2.5" marker-end="url(#mail)"/>
+<text x="725" y="654" class="label">Send email requests</text>
+<path d="M870 743 H1044" fill="none" stroke="#218477" stroke-width="2.5" marker-end="url(#mail)"/>
+<text x="902" y="727" class="label">Confirmation</text>
+<path d="M870 808 H960 V861 H1044" fill="none" stroke="#218477" stroke-width="2.5" marker-end="url(#mail)"/>
+<text x="877" y="891" class="label">Notification</text>
+<path d="M550 558 H411 V749 H376" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<path d="M550 817 H376" fill="none" stroke="#42617c" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="391" y="801" class="label">SES event metrics</text>
+<rect x="56" y="955" width="1328" height="155" rx="16" fill="#e7eef6"/>
+<text x="80" y="986" class="head">DESIGN GUARDRAILS</text>
+<text x="80" y="1017" class="body">Least-privilege IAM • TLS for API and AWS service calls • No AWS credentials in browser code</text>
+<text x="80" y="1044" class="small">CORS is not authentication or spam protection. *Use a REST API with a configured request validator.</text>
+<text x="80" y="1071" class="small">SES acceptance is not inbox delivery. Add durable retries / reconciliation before claiming no inquiries are missed.</text>
+<text x="80" y="1096" class="small">Staff dashboard is separate scope. Solid arrows: requests / email. Dashed arrows: response / monitoring.</text>
+</svg>
