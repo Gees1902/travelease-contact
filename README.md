@@ -1,7 +1,7 @@
-# TravelEase-Contact Project
-# TravelEase is a serverless contact form built with AWS and Terraform. It replaces a basic mailto: link with a web form that allows customers to submit travel inquiries, receive a reference number, and get email confirmations and agency notifications via Amazon SES.
+# Travelease-Contact Project
+# TravelEase Serverless Contact Form
 
-
+TravelEase is a serverless contact form built with AWS and Terraform. It replaces a basic mailto: link with a web form that allows customers to submit travel inquiries, receive a reference number, and get email confirmations and agency notifications via Amazon SES.
 ## Business Problem
 
 TravelEase needed to replace a mailto link with a reliable inquiry workflow that provides:
@@ -13,6 +13,8 @@ TravelEase needed to replace a mailto link with a reliable inquiry workflow that
 - Monitoring for processing failures
 
 ## Architecture
+![TravelEase AWS serverless contact form architecture](./TravelEase_Architecture.svg)
+
 
 ```mermaid
 flowchart TD
@@ -163,7 +165,9 @@ Create `infrastructure/terraform.tfvars`:
 ```hcl
 allowed_origin = "http://localhost:5500"
 ```
+## Contact Form Preview
 
+![TravelEase contact form running locally](./travelease-contact-form.webp.png)
 This origin is for initial local testing. After CloudFront is deployed, replace it with the HTTPS CloudFront origin, without a trailing slash.
 
 The implementation uses Terraform's local state by default. Protect the state files and retain them for future updates and cleanup.
