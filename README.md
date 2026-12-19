@@ -1,5 +1,5 @@
 # TravelEase-Contact Project
-# TravelEase is a serverless contact form built with AWS and Terraform. It replaces a basic mailto: link with a web form. Customers can submit travel inquiries, receive a reference number, and get email confirmations and agency notifications via Amazon SES.
+# TravelEase is a serverless contact form built with AWS and Terraform. It replaces a basic mailto: link with a web form that allows customers to submit travel inquiries, receive a reference number, and get email confirmations and agency notifications via Amazon SES.
 
 
 ## Business Problem
