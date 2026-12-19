@@ -406,7 +406,7 @@ Review the destruction plan before approving it. These actions remove website fi
 
 SES identities created manually in the console are not managed or removed by this Terraform configuration. Retain or remove them separately as appropriate.
 
-Connect
-LinkedIn: https://www.linkedin.com/in/gloriapage-cloudsec/
-GitHub: https://github.com/Gees1902
-Email: gloriappage@gmail.com
+# Lets Connect
+# LinkedIn: https://www.linkedin.com/in/gloriapage-cloudsec/
+# GitHub: https://github.com/Gees1902
+# Email: gloriappage@gmail.com
